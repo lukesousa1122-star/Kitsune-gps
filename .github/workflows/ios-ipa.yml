@@ -1,4 +1,4 @@
-name: Build Kitsune GPS IPA
+name: Kitsune GPS - iOS Build
 
 on:
   workflow_dispatch:
@@ -6,13 +6,16 @@ on:
     branches:
       - main
 
+permissions:
+  contents: read
+
 jobs:
   build:
-    name: Build iOS IPA
+    name: Compile Kitsune GPS
     runs-on: macos-15
 
     steps:
-      - name: Checkout repository
+      - name: Checkout
         uses: actions/checkout@v4
 
       - name: Install XcodeGen
@@ -22,11 +25,6 @@ jobs:
         working-directory: app/ios
         run: xcodegen generate
 
-      - name: Check Xcode project
-        run: |
-          xcodebuild -list \
-            -project app/ios/KitsuneGPS.xcodeproj
-
       - name: Build iOS application
         run: |
           xcodebuild build \
@@ -34,3 +32,6 @@ jobs:
             -scheme KitsuneGPS \
             -destination 'generic/platform=iOS Simulator' \
             CODE_SIGNING_ALLOWED=NO
+
+      - name: Build completed
+        run: echo "Kitsune GPS compiled successfully!"
